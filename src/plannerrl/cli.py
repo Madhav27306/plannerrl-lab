@@ -1,4 +1,4 @@
-"""Command line tools for generating and curating the Phase 1 dataset."""
+"""Command line tools for dataset curation and the Phase 2 baseline."""
 
 from __future__ import annotations
 
@@ -52,10 +52,15 @@ def _infer_dataset_seed(scenarios: list[dict]) -> int | None:
     return None
 
 
+def _require_file(parser: argparse.ArgumentParser, path: Path, label: str) -> None:
+    if not path.is_file():
+        parser.error(f"{label} not found: {path}")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="plannerrl",
-        description="PlannerRL Lab Phase 1 scenario generation and curation.",
+        description="PlannerRL Lab scenario dataset, baseline training, and evaluation.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -76,6 +81,21 @@ def main(argv: list[str] | None = None) -> None:
     build.add_argument("--split-seed", type=int, default=0)
     build.add_argument("--num-per-type", type=int, default=20)
     build.add_argument("--out", type=Path, default=Path("data/curated"))
+
+    train = sub.add_parser("train", help="Train the scenario-type baseline and write metrics.")
+    train.add_argument("--train", type=Path, default=Path("data/curated/train.jsonl"))
+    train.add_argument("--val", type=Path, default=Path("data/curated/val.jsonl"))
+    train.add_argument("--test", type=Path, default=Path("data/curated/test.jsonl"))
+    train.add_argument("--out", type=Path, default=Path("artifacts/baseline"))
+    train.add_argument("--seed", type=int, default=0)
+    train.add_argument("--epochs", type=int, default=80)
+    train.add_argument("--lr", type=float, default=1e-2)
+    train.add_argument("--hidden", type=int, default=64)
+    train.add_argument("--batch-size", type=int, default=16)
+
+    evaluate = sub.add_parser("evaluate", help="Score a saved baseline checkpoint on a split.")
+    evaluate.add_argument("--checkpoint", type=Path, default=Path("artifacts/baseline/model.pt"))
+    evaluate.add_argument("--split", type=Path, default=Path("data/curated/test.jsonl"))
 
     args = parser.parse_args(argv)
     if args.command == "generate":
@@ -100,14 +120,64 @@ def main(argv: list[str] | None = None) -> None:
         print(f"wrote splits to {args.out}")
         return
 
-    result = build_dataset(
-        num_per_type=args.num_per_type,
-        dataset_seed=args.seed,
-        split_seed=args.split_seed,
-    )
-    write_dataset(result, args.out)
-    print(format_summary(result.summary))
-    print(f"wrote splits to {args.out}")
-    for name in SPLIT_NAMES:
-        print(f"  {name}: {len(result.splits[name])} -> {args.out / f'{name}.jsonl'}")
-    print(json.dumps(result.summary, indent=2, sort_keys=True))
+    if args.command == "build":
+        result = build_dataset(
+            num_per_type=args.num_per_type,
+            dataset_seed=args.seed,
+            split_seed=args.split_seed,
+        )
+        write_dataset(result, args.out)
+        print(format_summary(result.summary))
+        print(f"wrote splits to {args.out}")
+        for name in SPLIT_NAMES:
+            print(f"  {name}: {len(result.splits[name])} -> {args.out / f'{name}.jsonl'}")
+        print(json.dumps(result.summary, indent=2, sort_keys=True))
+        return
+
+    if args.command == "train":
+        from plannerrl.baseline import format_report, train_and_write
+        from plannerrl.io_util import read_jsonl as _read_jsonl
+
+        _require_file(parser, args.train, "train split")
+        _require_file(parser, args.test, "test split")
+        val_scenarios = None
+        val_split = None
+        if args.val is not None:
+            _require_file(parser, args.val, "val split")
+            val_scenarios = _read_jsonl(args.val)
+            val_split = args.val.as_posix()
+        payload = train_and_write(
+            _read_jsonl(args.train),
+            _read_jsonl(args.test),
+            args.out,
+            val_scenarios=val_scenarios,
+            train_split=args.train.as_posix(),
+            val_split=val_split,
+            test_split=args.test.as_posix(),
+            epochs=args.epochs,
+            lr=args.lr,
+            seed=args.seed,
+            hidden=args.hidden,
+            batch_size=args.batch_size,
+        )
+        print(format_report("train", payload["train"]))
+        if payload["val"] is not None:
+            print(format_report("val", payload["val"]))
+        print(format_report("test", payload["test"]))
+        print(f"wrote {args.out / 'model.pt'}")
+        print(f"wrote {args.out / 'metrics.json'}")
+        return
+
+    if args.command == "evaluate":
+        from plannerrl.baseline import evaluate as evaluate_split
+        from plannerrl.baseline import format_report, load_baseline
+        from plannerrl.io_util import read_jsonl as _read_jsonl
+
+        _require_file(parser, args.checkpoint, "checkpoint")
+        _require_file(parser, args.split, "split")
+        fitted = load_baseline(args.checkpoint)
+        report = evaluate_split(fitted, _read_jsonl(args.split))
+        print(format_report(args.split.name, report))
+        return
+
+    parser.error(f"unknown command {args.command}")

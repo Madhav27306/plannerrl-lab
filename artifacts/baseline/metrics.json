@@ -1,0 +1,665 @@
+{
+  "batch_size": 16,
+  "checkpoint": "artifacts/baseline/model.pt",
+  "epochs": 80,
+  "feature_version": "1.0.0",
+  "final_train_loss": 5.832718151006182e-07,
+  "hidden": 64,
+  "learning_rate": 0.01,
+  "model_name": "ego-trajectory-mlp",
+  "num_train": 56,
+  "per_type_accuracy_definition": "Among scenarios with this true type, the fraction predicted as that type.",
+  "phase": 2,
+  "seed": 0,
+  "task": "scenario_type_classification",
+  "test": {
+    "accuracy": 1.0,
+    "confusion": {
+      "intersection_approach": {
+        "intersection_approach": 3,
+        "lane_change": 0,
+        "lane_following": 0,
+        "pullover": 0
+      },
+      "lane_change": {
+        "intersection_approach": 0,
+        "lane_change": 3,
+        "lane_following": 0,
+        "pullover": 0
+      },
+      "lane_following": {
+        "intersection_approach": 0,
+        "lane_change": 0,
+        "lane_following": 3,
+        "pullover": 0
+      },
+      "pullover": {
+        "intersection_approach": 0,
+        "lane_change": 0,
+        "lane_following": 0,
+        "pullover": 3
+      }
+    },
+    "num_correct": 12,
+    "num_scenarios": 12,
+    "per_scenario_type": {
+      "intersection_approach": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "lane_change": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "lane_following": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "pullover": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      }
+    },
+    "predictions": [
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00006",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00007",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00008",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00021",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00023",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00031",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00046",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00056",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00058",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00060",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00063",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00075",
+        "true": "pullover"
+      }
+    ]
+  },
+  "test_split": "data/curated/test.jsonl",
+  "train": {
+    "accuracy": 1.0,
+    "confusion": {
+      "intersection_approach": {
+        "intersection_approach": 14,
+        "lane_change": 0,
+        "lane_following": 0,
+        "pullover": 0
+      },
+      "lane_change": {
+        "intersection_approach": 0,
+        "lane_change": 14,
+        "lane_following": 0,
+        "pullover": 0
+      },
+      "lane_following": {
+        "intersection_approach": 0,
+        "lane_change": 0,
+        "lane_following": 14,
+        "pullover": 0
+      },
+      "pullover": {
+        "intersection_approach": 0,
+        "lane_change": 0,
+        "lane_following": 0,
+        "pullover": 14
+      }
+    },
+    "num_correct": 56,
+    "num_scenarios": 56,
+    "per_scenario_type": {
+      "intersection_approach": {
+        "accuracy": 1.0,
+        "correct": 14,
+        "total": 14
+      },
+      "lane_change": {
+        "accuracy": 1.0,
+        "correct": 14,
+        "total": 14
+      },
+      "lane_following": {
+        "accuracy": 1.0,
+        "correct": 14,
+        "total": 14
+      },
+      "pullover": {
+        "accuracy": 1.0,
+        "correct": 14,
+        "total": 14
+      }
+    },
+    "predictions": [
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00000",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00001",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00002",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00003",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00004",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00010",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00011",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00012",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00014",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00015",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00016",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00017",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00018",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00019",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00020",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00022",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00024",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00026",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00027",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00028",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00029",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00030",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00033",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00034",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00035",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00036",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00038",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00039",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00040",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00042",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00043",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00044",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00045",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00047",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00048",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00049",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00051",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00052",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00053",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00054",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00055",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00057",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00061",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00062",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00064",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00065",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00066",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00068",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00069",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00070",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00071",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00073",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00074",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00077",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00078",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00079",
+        "true": "pullover"
+      }
+    ]
+  },
+  "train_loss_per_epoch": [
+    1.0682501537459237,
+    0.30112455998148235,
+    0.07512751168438367,
+    0.014412584248930216,
+    0.012952771836093493,
+    0.009591349564808687,
+    8.599800574821919e-05,
+    6.362704490519329e-06,
+    4.33402068925456e-06,
+    5.029963091374157e-06,
+    1.2690394734298544e-05,
+    1.974342692229974e-05,
+    2.772886475087079e-05,
+    2.9263300802995218e-05,
+    2.304316188058867e-05,
+    1.7458948897391175e-05,
+    1.266019190929565e-05,
+    9.281581144675905e-06,
+    7.077058415104277e-06,
+    5.619291054946375e-06,
+    4.848861327185919e-06,
+    3.8889753728454934e-06,
+    3.5931206282059847e-06,
+    3.090801458581284e-06,
+    2.769394183945094e-06,
+    2.5480246352214764e-06,
+    2.4245666572854574e-06,
+    2.21809393354176e-06,
+    2.1308201860748e-06,
+    1.966916995118798e-06,
+    1.8881571738508081e-06,
+    1.8157832073484315e-06,
+    1.7412804870379058e-06,
+    1.6859353308973368e-06,
+    1.6135613803821717e-06,
+    1.573116086157305e-06,
+    1.5049988145879719e-06,
+    1.4432673002115086e-06,
+    1.4177229395530487e-06,
+    1.3623773449061055e-06,
+    1.3240610638374863e-06,
+    1.285744636853841e-06,
+    1.2538143241107896e-06,
+    1.2154978966196137e-06,
+    1.1835675520290221e-06,
+    1.1644092004254553e-06,
+    1.1282213157366122e-06,
+    1.0962909543975132e-06,
+    1.0686179215164365e-06,
+    1.0452020952860558e-06,
+    1.0196577672364323e-06,
+    9.983707189219006e-07,
+    9.749549575285447e-07,
+    9.49410507671595e-07,
+    9.323808204239217e-07,
+    9.047076737291247e-07,
+    8.876779052765674e-07,
+    8.685195699139772e-07,
+    8.536185873708746e-07,
+    8.387176454302139e-07,
+    8.195592042475093e-07,
+    8.004008527708249e-07,
+    7.897572878842343e-07,
+    7.81242436076468e-07,
+    7.620840441242243e-07,
+    7.45054308026738e-07,
+    7.344107268991706e-07,
+    7.216384411939154e-07,
+    7.046087132169175e-07,
+    6.93965156577698e-07,
+    6.854502966494433e-07,
+    6.705492978653638e-07,
+    6.599057087441906e-07,
+    6.45004661110298e-07,
+    6.364898256703912e-07,
+    6.237174829948344e-07,
+    6.109451403192776e-07,
+    6.024303046256055e-07,
+    5.89657953956443e-07,
+    5.832718151006182e-07
+  ],
+  "train_split": "data/curated/train.jsonl",
+  "val": {
+    "accuracy": 1.0,
+    "confusion": {
+      "intersection_approach": {
+        "intersection_approach": 3,
+        "lane_change": 0,
+        "lane_following": 0,
+        "pullover": 0
+      },
+      "lane_change": {
+        "intersection_approach": 0,
+        "lane_change": 3,
+        "lane_following": 0,
+        "pullover": 0
+      },
+      "lane_following": {
+        "intersection_approach": 0,
+        "lane_change": 0,
+        "lane_following": 3,
+        "pullover": 0
+      },
+      "pullover": {
+        "intersection_approach": 0,
+        "lane_change": 0,
+        "lane_following": 0,
+        "pullover": 3
+      }
+    },
+    "num_correct": 12,
+    "num_scenarios": 12,
+    "per_scenario_type": {
+      "intersection_approach": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "lane_change": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "lane_following": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      },
+      "pullover": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "total": 3
+      }
+    },
+    "predictions": [
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00005",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00009",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_following",
+        "scenario_id": "scn-00013",
+        "true": "lane_following"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00025",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00032",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "lane_change",
+        "scenario_id": "scn-00037",
+        "true": "lane_change"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00041",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00050",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "intersection_approach",
+        "scenario_id": "scn-00059",
+        "true": "intersection_approach"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00067",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00072",
+        "true": "pullover"
+      },
+      {
+        "predicted": "pullover",
+        "scenario_id": "scn-00076",
+        "true": "pullover"
+      }
+    ]
+  },
+  "val_split": "data/curated/val.jsonl"
+}

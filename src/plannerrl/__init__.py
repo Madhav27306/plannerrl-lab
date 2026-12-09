@@ -1,12 +1,13 @@
 """PlannerRL Lab: planning-style training and evaluation on simulated driving data.
 
-Phase 1 covers the scenario dataset and the curation pipeline. Model training
-is intentionally not part of this package version.
+Phase 1 is the scenario dataset and curation pipeline. Phase 2 trains a
+scenario-type baseline on the curated train split and evaluates it on the
+held-out test split.
 """
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 def build_dataset(num_per_type: int = 20, dataset_seed: int = 0, split_seed: int = 0):
