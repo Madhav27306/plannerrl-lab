@@ -1,0 +1,91 @@
+{
+  "counts_by_difficulty": {
+    "easy": 28,
+    "hard": 24,
+    "medium": 28
+  },
+  "counts_by_maneuver": {
+    "approach_stop": 13,
+    "change_left": 4,
+    "change_right": 16,
+    "keep_lane": 20,
+    "pullover_left": 0,
+    "pullover_right": 20,
+    "yield": 7
+  },
+  "counts_by_split": {
+    "test": 12,
+    "train": 56,
+    "val": 12
+  },
+  "counts_by_split_and_type": {
+    "test": {
+      "intersection_approach": 3,
+      "lane_change": 3,
+      "lane_following": 3,
+      "pullover": 3
+    },
+    "train": {
+      "intersection_approach": 14,
+      "lane_change": 14,
+      "lane_following": 14,
+      "pullover": 14
+    },
+    "val": {
+      "intersection_approach": 3,
+      "lane_change": 3,
+      "lane_following": 3,
+      "pullover": 3
+    }
+  },
+  "counts_by_type": {
+    "intersection_approach": 20,
+    "lane_change": 20,
+    "lane_following": 20,
+    "pullover": 20
+  },
+  "counts_by_type_and_difficulty": {
+    "intersection_approach": {
+      "easy": 7,
+      "hard": 6,
+      "medium": 7
+    },
+    "lane_change": {
+      "easy": 7,
+      "hard": 6,
+      "medium": 7
+    },
+    "lane_following": {
+      "easy": 7,
+      "hard": 6,
+      "medium": 7
+    },
+    "pullover": {
+      "easy": 7,
+      "hard": 6,
+      "medium": 7
+    }
+  },
+  "dataset_name": "plannerrl-sim-driving-v1",
+  "dataset_seed": 0,
+  "difficulty_intent_agreement": 1.0,
+  "dropped_duplicate_ids": [],
+  "dropped_invalid": [],
+  "generator_version": "1.0.0",
+  "invalid_reason_counts": {},
+  "label_version": "1.0.0",
+  "num_curated": 80,
+  "num_dropped_duplicate": 0,
+  "num_dropped_invalid": 0,
+  "num_per_type_requested": 20,
+  "num_raw": 80,
+  "num_type_mismatches": 0,
+  "phase": 1,
+  "schema_version": "1.0.0",
+  "split_seed": 0,
+  "split_weights": {
+    "test": 15,
+    "train": 70,
+    "val": 15
+  }
+}

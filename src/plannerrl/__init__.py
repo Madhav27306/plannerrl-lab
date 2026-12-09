@@ -1,0 +1,20 @@
+"""PlannerRL Lab: planning-style training and evaluation on simulated driving data.
+
+Phase 1 covers the scenario dataset and the curation pipeline. Model training
+is intentionally not part of this package version.
+"""
+
+from __future__ import annotations
+
+__version__ = "0.1.0"
+
+
+def build_dataset(num_per_type: int = 20, dataset_seed: int = 0, split_seed: int = 0):
+    """Generate a seeded dataset and curate it into train/val/test splits."""
+    from plannerrl.cli import build_dataset as _build_dataset
+
+    return _build_dataset(
+        num_per_type=num_per_type,
+        dataset_seed=dataset_seed,
+        split_seed=split_seed,
+    )
