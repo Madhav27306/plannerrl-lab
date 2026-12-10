@@ -97,6 +97,10 @@ def main(argv: list[str] | None = None) -> None:
     evaluate.add_argument("--checkpoint", type=Path, default=Path("artifacts/baseline/model.pt"))
     evaluate.add_argument("--split", type=Path, default=Path("data/curated/test.jsonl"))
 
+    export_cpp = sub.add_parser("export-cpp", help="Export baseline weights as JSON for the C++ harness.")
+    export_cpp.add_argument("--checkpoint", type=Path, default=Path("artifacts/baseline/model.pt"))
+    export_cpp.add_argument("--out", type=Path, default=Path("artifacts/baseline/weights.json"))
+
     args = parser.parse_args(argv)
     if args.command == "generate":
         scenarios = generate_dataset(num_per_type=args.num_per_type, seed=args.seed)
@@ -178,6 +182,14 @@ def main(argv: list[str] | None = None) -> None:
         fitted = load_baseline(args.checkpoint)
         report = evaluate_split(fitted, _read_jsonl(args.split))
         print(format_report(args.split.name, report))
+        return
+
+    if args.command == "export-cpp":
+        from plannerrl.baseline import export_cpp_weights, load_baseline
+
+        _require_file(parser, args.checkpoint, "checkpoint")
+        export_cpp_weights(load_baseline(args.checkpoint), args.out)
+        print(f"wrote {args.out}")
         return
 
     parser.error(f"unknown command {args.command}")

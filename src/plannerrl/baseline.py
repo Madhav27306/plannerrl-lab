@@ -204,6 +204,44 @@ def evaluate(fitted: FittedBaseline, scenarios: list[dict]) -> dict:
     return report
 
 
+def _flat_float32(tensor: torch.Tensor) -> list[float]:
+    array = tensor.detach().cpu().contiguous().float().reshape(-1).numpy()
+    return [float(np.float32(value)) for value in array]
+
+
+def export_cpp_weights(fitted: FittedBaseline, path: Path) -> None:
+    """Write the MLP as JSON the C++ harness can run without libtorch.
+
+    Each linear layer stores row-major ``weight`` of shape ``(out, in)`` and a
+    ``bias`` of length ``out``. Hidden layers use ReLU. The last layer is logits.
+    """
+    state = fitted.model.state_dict()
+    layers = []
+    for prefix in ("net.0", "net.2", "net.4"):
+        weight = state[f"{prefix}.weight"]
+        layers.append(
+            {
+                "in_features": int(weight.shape[1]),
+                "out_features": int(weight.shape[0]),
+                "weight": _flat_float32(weight),
+                "bias": _flat_float32(state[f"{prefix}.bias"]),
+            }
+        )
+    payload = {
+        "model_name": MODEL_NAME,
+        "feature_version": FEATURE_VERSION,
+        "class_names": list(fitted.class_names),
+        "input_dim": int(fitted.config["input_dim"]),
+        "hidden": int(fitted.config["hidden"]),
+        "mean": _flat_float32(fitted.mean),
+        "std": _flat_float32(fitted.std),
+        "activation": "relu",
+        "layers": layers,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def save_baseline(fitted: FittedBaseline, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(
@@ -282,6 +320,7 @@ def train_and_write(
     out_dir.mkdir(parents=True, exist_ok=True)
     checkpoint = out_dir / "model.pt"
     save_baseline(fitted, checkpoint)
+    export_cpp_weights(fitted, out_dir / "weights.json")
     payload = {
         "phase": 2,
         "task": "scenario_type_classification",

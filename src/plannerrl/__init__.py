@@ -2,12 +2,13 @@
 
 Phase 1 is the scenario dataset and curation pipeline. Phase 2 trains a
 scenario-type baseline on the curated train split and evaluates it on the
-held-out test split.
+held-out test split. Phase 3 is a C++ harness that reloads that baseline and
+reports accuracy and latency.
 """
 
 from __future__ import annotations
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 
 def build_dataset(num_per_type: int = 20, dataset_seed: int = 0, split_seed: int = 0):

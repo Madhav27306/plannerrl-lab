@@ -6,11 +6,13 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 import torch
 
 from plannerrl.baseline import (
     classification_report,
     evaluate,
+    export_cpp_weights,
     load_baseline,
     predict,
     save_baseline,
@@ -27,6 +29,7 @@ TRAIN_PATH = ROOT / "data" / "curated" / "train.jsonl"
 TEST_PATH = ROOT / "data" / "curated" / "test.jsonl"
 CHECKPOINT = ROOT / "artifacts" / "baseline" / "model.pt"
 METRICS = ROOT / "artifacts" / "baseline" / "metrics.json"
+WEIGHTS = ROOT / "artifacts" / "baseline" / "weights.json"
 
 
 def test_sample_indices_cover_the_horizon():
@@ -132,3 +135,32 @@ def test_published_checkpoint_matches_test_metrics():
         [torch.tensor(featurize(scenario), dtype=torch.float32) for scenario in train_scenarios + test_scenarios]
     ).mean(dim=0)
     assert not torch.equal(fitted.mean, combined)
+
+
+def _predict_exported(payload: dict, scenario: dict) -> str:
+    activation = featurize(scenario).astype(np.float32)
+    mean = np.asarray(payload["mean"], dtype=np.float32)
+    std = np.asarray(payload["std"], dtype=np.float32)
+    activation = (activation - mean) / std
+    layers = payload["layers"]
+    for index, layer in enumerate(layers):
+        weight = np.asarray(layer["weight"], dtype=np.float32).reshape(layer["out_features"], layer["in_features"])
+        bias = np.asarray(layer["bias"], dtype=np.float32)
+        activation = weight @ activation + bias
+        if index + 1 != len(layers):
+            activation = np.maximum(activation, 0.0)
+    return payload["class_names"][int(np.argmax(activation))]
+
+
+def test_exported_cpp_weights_match_pytorch_predictions(tmp_path: Path):
+    fitted = load_baseline(CHECKPOINT)
+    exported = tmp_path / "weights.json"
+    export_cpp_weights(fitted, exported)
+    payload = json.loads(exported.read_text(encoding="utf-8"))
+    published = json.loads(WEIGHTS.read_text(encoding="utf-8"))
+    scenarios = read_jsonl(TEST_PATH)
+    torch_predictions = predict(fitted, scenarios)
+    assert [_predict_exported(payload, scenario) for scenario in scenarios] == torch_predictions
+    assert [_predict_exported(published, scenario) for scenario in scenarios] == torch_predictions
+    assert payload["input_dim"] == 80
+    assert [layer["out_features"] for layer in payload["layers"]] == [64, 64, 4]
